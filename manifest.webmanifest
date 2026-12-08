@@ -1,0 +1,15 @@
+{
+  "name": "Typhoon Desk — 태풍 경로 한 장",
+  "short_name": "Typhoon Desk",
+  "description": "베스트트랙 표 한 장으로 경로·강도·최근접 시각을 계산하는 정적 페이지",
+  "lang": "ko",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#1c3247",
+  "icons": [
+    { "src": "assets/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

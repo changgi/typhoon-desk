@@ -1,0 +1,21 @@
+# Synthetic sample — not a real typhoon. Only the table format is real.
+time,lat,lon,wind (m/s),pressure (hPa),radius (km),note
+2026-08-23 00:00,19.8,132.4,18,1000,180,synthetic sample
+2026-08-23 06:00,20.4,131.6,20,996,200,synthetic sample
+2026-08-23 12:00,21.1,130.8,23,992,220,synthetic sample
+2026-08-23 18:00,21.9,129.9,26,988,240,synthetic sample
+2026-08-24 00:00,22.7,129.2,30,984,260,synthetic sample
+2026-08-24 06:00,23.6,128.5,34,980,280,synthetic sample
+2026-08-24 12:00,24.6,127.8,38,974,300,synthetic sample
+2026-08-24 18:00,25.6,127.2,41,968,320,synthetic sample
+2026-08-25 00:00,26.7,126.9,44,962,330,synthetic sample
+2026-08-25 06:00,27.9,126.8,46,958,330,synthetic sample
+2026-08-25 12:00,29.1,126.9,43,962,320,synthetic sample
+2026-08-25 18:00,30.3,126.5,40,968,310,synthetic sample
+2026-08-26 00:00,31.6,126.2,36,974,290,synthetic sample
+2026-08-26 06:00,32.9,126.1,32,980,270,synthetic sample
+2026-08-26 12:00,34.1,126.4,28,986,240,synthetic sample
+2026-08-26 18:00,35.3,126.8,24,992,210,synthetic sample
+2026-08-27 00:00,36.5,127.2,20,996,180,synthetic sample
+2026-08-27 06:00,37.7,127.7,17,,150,synthetic sample
+2026-08-27 12:00,38.9,128.3,15,1004,,synthetic sample

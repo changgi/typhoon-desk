@@ -1,0 +1,90 @@
+{
+  "passed": 14,
+  "total": 14,
+  "items": [
+    {
+      "key": "H1",
+      "name": "필수 파일",
+      "ok": true,
+      "detail": "18개"
+    },
+    {
+      "key": "H1",
+      "name": "발행 메타",
+      "ok": true,
+      "detail": "og·canonical·아이콘·viewport"
+    },
+    {
+      "key": "H1",
+      "name": "공유 카드 크기",
+      "ok": true,
+      "detail": "1200×630"
+    },
+    {
+      "key": "H1",
+      "name": "sitemap",
+      "ok": true,
+      "detail": "URL 1건"
+    },
+    {
+      "key": "H1",
+      "name": "lang-boot 선행",
+      "ok": true,
+      "detail": "head 안 · 본문 앞"
+    },
+    {
+      "key": "H1",
+      "name": "KO/EN 사전 커버리지",
+      "ok": true,
+      "detail": "누락 0 — 영문 화면에 남을 한글 문장이 없습니다."
+    },
+    {
+      "key": "H2",
+      "name": "표본 계산 수치",
+      "ok": true,
+      "detail": "{'rows': 19, 'errors': 0, 'hours': 108, 'km': 2367, 'peak': 46, 'low': 958, 'closest': 56, 'at': '2026-08-27 04:30', 'moving': 'pass', 'interp': 217, 'e300': '2026-08-26 16:00'}"
+    },
+    {
+      "key": "H3",
+      "name": "비밀값·개인정보",
+      "ok": true,
+      "detail": "키·연락처·주민번호 0건"
+    },
+    {
+      "key": "H3",
+      "name": "표본 표기",
+      "ok": true,
+      "detail": "합성·가상 표본 명시"
+    },
+    {
+      "key": "H4",
+      "name": "단위 테스트",
+      "ok": true,
+      "detail": "Tests  39 passed (39)"
+    },
+    {
+      "key": "H7",
+      "name": "외부 의존",
+      "ok": true,
+      "detail": "CDN 0 (허브 내비 1줄)"
+    },
+    {
+      "key": "H7",
+      "name": "JS 원격 import",
+      "ok": true,
+      "detail": "0건 — 표준 라이브러리만"
+    },
+    {
+      "key": "H5",
+      "name": "화면 실조작",
+      "ok": true,
+      "detail": "47/47 통과"
+    },
+    {
+      "key": "H6",
+      "name": "디자인 감사",
+      "ok": true,
+      "detail": "100.0 A+"
+    }
+  ]
+}

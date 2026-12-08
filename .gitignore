@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+.build/
+reports/server.log
+reports/*/shots/
+snapshots/
+_engine_probe.mjs
+.vite/

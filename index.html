@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typhoon Desk — 태풍 경로 한 장</title>
+<meta name="description" content="태풍 베스트트랙을 붙여넣으면 경로·강도·이동 속도를 계산해 지도에 그리고, 지정한 지점까지 가장 가까운 시각과 거리를 30분 간격으로 계산합니다. 자료는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/typhoon-desk/">
+<meta name="theme-color" content="#f6f3ea">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Typhoon Desk">
+<meta property="og:title" content="태풍 한 줄, 경로 한 장">
+<meta property="og:description" content="베스트트랙을 붙여넣으면 경로·강도·최근접 시각을 계산해 지도와 타임라인으로. 붙여넣은 자료는 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/typhoon-desk/">
+<meta property="og:image" content="https://changgi.github.io/typhoon-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Typhoon Desk 화면 — 태풍 경로와 강도 곡선">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Typhoon Desk — 태풍 경로 한 장">
+<meta name="twitter:description" content="붙여넣은 베스트트랙으로 경로·강도·최근접 시각을 계산합니다. 자료는 브라우저 안에만.">
+<meta name="twitter:image" content="https://changgi.github.io/typhoon-desk/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #a8410f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">표 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Typhoon Desk 홈">
+      <span class="brand__mark" aria-hidden="true">TD</span>
+      <span class="brand__name"><b>Typhoon Desk</b><span>태풍 경로 한 장</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">표</a>
+      <a href="#path">경로</a>
+      <a href="#approach">접근</a>
+      <a href="#intensity">강도</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+      <a href="https://github.com/changgi/typhoon-desk">소스</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Best track in, picture out</p>
+      <h1 id="hero-title">태풍 한 줄,<br><em>경로 한 장</em></h1>
+      <p class="lede">베스트트랙 표를 붙여넣으면 이동 거리·속도·강도 등급을 계산해 지도에 그리고, 지정한 지점까지 가장 가까운 시각과 거리를 30분 간격으로 계산합니다. 예보가 아니라 이미 지나온 경로의 계산입니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="load-sample" type="button">표본 태풍 열기</button>
+        <a class="btn ghost" href="#input">내 표 넣기</a>
+        <a class="btn ghost" href="#method">계산 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>19</b><span>표본 지점</span></li>
+        <li><b>108</b><span>시간</span></li>
+        <li><b>30분</b><span>보간 간격</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 태풍 요약">
+      <div class="specimen__head">
+        <b>HANUL · 가상 표본</b>
+        <span>2026-08-23 → 08-27</span>
+      </div>
+      <div class="specimen__body">
+        <svg class="spark" viewBox="0 0 320 132" role="img" aria-label="표본 태풍의 경로 도해">
+          <defs>
+            <linearGradient id="spark-sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e7eef2"/><stop offset="1" stop-color="#f6f3ea"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="320" height="132" rx="8" fill="url(#spark-sea)"/>
+          <g stroke="#cfd8dd" stroke-width="1" stroke-dasharray="3 5">
+            <line x1="0" y1="44" x2="320" y2="44"/><line x1="0" y1="88" x2="320" y2="88"/>
+            <line x1="80" y1="0" x2="80" y2="132"/><line x1="160" y1="0" x2="160" y2="132"/><line x1="240" y1="0" x2="240" y2="132"/>
+          </g>
+          <path d="M262 112 C248 96 238 84 222 74 S196 52 184 40 S172 22 158 14 S140 8 128 6"
+                fill="none" stroke="#1c3247" stroke-width="2.4" stroke-linecap="round"/>
+          <g>
+            <circle cx="262" cy="112" r="4.5" fill="#157d78"/>
+            <circle cx="222" cy="74" r="4.5" fill="#8a6a0b"/>
+            <circle cx="184" cy="40" r="5" fill="#a52a1c"/>
+            <circle cx="150" cy="12" r="4.5" fill="#8a6a0b"/>
+            <circle cx="128" cy="6" r="4" fill="#5d6b7a"/>
+          </g>
+          <circle cx="196" cy="56" r="11" fill="none" stroke="#a8410f" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <text x="204" y="52" font-family="ui-monospace,monospace" font-size="10" fill="#a8410f">최근접</text>
+        </svg>
+        <div class="specimen__best">
+          <span class="specimen__r2">56<span class="unit">km</span></span>
+          <span class="specimen__unit">서울까지 가장 가까운 거리<br>08-27 04:30 (보간)</span>
+        </div>
+        <table class="mini">
+          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>최대 풍속</td><td>46 m/s</td></tr>
+            <tr><td>최저 중심기압</td><td>958 hPa</td></tr>
+            <tr><td>300km 진입</td><td>08-26 16:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>보간 <b>30분</b></span><span>표본 <b>합성</b></span><span>전송 <b>0</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 입력</p>
+      <h2 id="input-title">표를 그대로 붙여넣으세요</h2>
+      <p class="sec__lede">일시·위도·경도가 있으면 됩니다. 풍속(m/s 또는 kt)·중심기압·강풍반경은 있으면 함께 읽고, 없으면 그 칸을 비워 둡니다. 첫 줄이 머리글이면 이름으로 열을 찾고, 없으면 앞에서부터 일시·위도·경도·풍속·기압·반경 순서로 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>베스트트랙</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="field field--inline"><span>보간 간격</span>
+          <select id="step-min">
+            <option value="30">30분</option>
+            <option value="60">60분</option>
+            <option value="15">15분</option>
+            <option value="120">120분</option>
+          </select>
+        </label>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">계산하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="track-text">베스트트랙 표</label>
+      <textarea id="track-text" cols="120" rows="10" spellcheck="false"></textarea>
+      <div class="toolbar toolbar--after">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/plain,text/csv"><span>파일 선택</span></label>
+        <button class="btn small ghost" id="sample-again" type="button">표본 다시 열기</button>
+        <p class="hint">구분자는 탭·쉼표·세미콜론·파이프를 스스로 판별합니다. 시각은 입력한 표기를 그대로 씁니다(시간대 변환 없음).</p>
+      </div>
+      <ul class="flag-list" id="parse-errors" aria-live="polite"></ul>
+      <ul class="flag-list flag-list--warn" id="parse-warnings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="path" class="sec sec--alt" aria-labelledby="path-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 경로</p>
+      <h2 id="path-title">어디로, 얼마나 빠르게 지나갔나</h2>
+      <p class="sec__lede">점은 6시간 간격 관측 지점이고 색은 강도 등급입니다. 원은 입력한 강풍반경이며, 반경이 없는 지점에는 원을 그리지 않습니다. 해안선은 Natural Earth 110m(퍼블릭 도메인)을 도해용으로 줄인 것입니다.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="panel map-panel">
+        <div class="panel__head">
+          <h3>경로 도해</h3>
+          <span class="panel__note" id="map-note">—</span>
+        </div>
+        <div class="map-box">
+          <svg id="map" role="img" aria-label="태풍 경로 지도"></svg>
+        </div>
+        <ul class="legend" id="legend" aria-label="등급 범례"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h3>지점별 거리</h3>
+          <span class="panel__note" id="table-note">—</span>
+        </div>
+        <div class="table-scroll">
+          <table class="grid grid--track" id="track-table">
+            <thead>
+              <tr><th>시각</th><th>위도</th><th>경도</th><th>풍속</th><th>등급</th><th>기압</th><th>거리</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">거리는 지금 고른 지점까지의 대권거리(km)입니다. 이동 속도는 다음 지점까지의 거리를 경과 시간으로 나눈 값입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach" class="sec" aria-labelledby="approach-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 접근</p>
+      <h2 id="approach-title">우리 지점에 가장 가까운 때</h2>
+      <p class="sec__lede">지점을 고르면 보간한 경로 전체에서 가장 가까운 시각과 거리를 찾고, 100·200·300·500km 원에 처음 든 시각을 계산합니다. 보간은 입력한 두 지점 사이를 직선으로 잇는 것이지 예측이 아닙니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <label class="field field--inline"><span>지점</span>
+          <select id="point-select"></select>
+        </label>
+        <label class="field field--inline"><span>위도</span><input type="number" id="point-lat" step="0.0001" min="-90" max="90" inputmode="decimal"></label>
+        <label class="field field--inline"><span>경도</span><input type="number" id="point-lon" step="0.0001" min="-180" max="180" inputmode="decimal"></label>
+        <div class="toolbar__right">
+          <button class="btn small ghost" id="apply-point" type="button">지점 적용</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b id="kpi-closest-km">—</b><span>최근접 거리 (km)</span></div>
+        <div class="kpi"><b id="kpi-closest-time">—</b><span>최근접 시각</span></div>
+        <div class="kpi"><b id="kpi-enter">—</b><span>300km 진입 시각</span></div>
+        <div class="kpi"><b id="kpi-state">—</b><span>접근 상태</span></div>
+      </div>
+
+      <h3 class="sub">거리 곡선 — 가로축은 시각, 세로축은 지점까지의 거리</h3>
+      <div class="chart" id="dist-chart" role="img" aria-label="지점까지의 거리 곡선"></div>
+      <p class="hint" id="dist-note">—</p>
+
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="threshold-table">
+          <thead><tr><th>반경</th><th>진입</th><th>벗어남</th><th>머문 시간</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="intensity" class="sec sec--alt" aria-labelledby="intensity-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 강도</p>
+      <h2 id="intensity-title">얼마나 세게 지나갔나</h2>
+      <p class="sec__lede">풍속 등급은 기상청 기준(2020 개편)입니다 — 열대저압부 17m/s 미만, 열대폭풍 17~24, 강한 열대폭풍 25~32, 태풍 33~43, 강한 태풍 44~53, 초강력 태풍 54 이상.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="kpi-peak">—</b><span>최대 풍속 (m/s)</span></div>
+      <div class="kpi"><b id="kpi-class">—</b><span>최고 등급</span></div>
+      <div class="kpi"><b id="kpi-pressure">—</b><span>최저 중심기압 (hPa)</span></div>
+      <div class="kpi"><b id="kpi-distance">—</b><span>총 이동 거리 (km)</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>강도 곡선</h3>
+        <span class="panel__note" id="wind-note">—</span>
+      </div>
+      <div class="chart" id="wind-chart" role="img" aria-label="시각별 최대 풍속 곡선"></div>
+      <ul class="legend legend--inline" id="class-legend" aria-label="등급 구간"></ul>
+      <p class="hint">풍속이 비어 있는 지점은 곡선에서 끊깁니다 — 없는 값을 0으로 채우지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">모든 문장에 그 숫자가 나온 조건(지점·보간 간격·지점 수)을 함께 적습니다. 문장은 확인 목록이고, 예보가 아닙니다.</p>
+    </div>
+
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">표 CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="copy-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 규칙</p>
+      <h2 id="method-title">무엇을 계산하고, 무엇은 하지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>예보가 아니라 기록</h3>
+        <p>입력한 지점 사이를 직선으로 잇는 보간입니다. 경로에 없는 미래를 만들지 않고, 지점 사이 30분 위치는 「보간」이라고 표시합니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>없는 값을 지어내지 않음</h3>
+        <p>강풍반경이 비어 있으면 원을 그리지 않고, 풍속이 비어 있으면 곡선을 끊습니다. 기압만으로 풍속을 추정해 채우지 않습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>시각은 표기 그대로</h3>
+        <p>입력한 시각을 시간대 변환 없이 그대로 씁니다. UTC로 적힌 표를 KST로 바꾸지 않으니, 출처의 시간대를 확인해 적어 두세요.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c3247" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>붙여넣은 표는 어디로도 전송되지 않고, 저장되지도 않습니다. 이 페이지는 서버 없이 브라우저에서만 계산합니다. 재난 판단에는 기상청 공식 발표를 함께 보세요.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Typhoon Desk</strong>
+        <p>베스트트랙 한 장을 경로·강도·최근접 시각으로 바꾸는 정적 페이지입니다. 예보가 아니라 기록의 계산이고, 붙여넣은 자료는 브라우저를 떠나지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/typhoon-desk">GitHub 저장소</a>
+        <a href="https://github.com/changgi/typhoon-desk/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/typhoon-desk/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">계산 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 해안선 Natural Earth(PD)</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 표를 계산합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g4" defer></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

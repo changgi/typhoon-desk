@@ -1,0 +1,80 @@
+{
+  "version": "1.4.0",
+  "target": "http://127.0.0.1:39915/index.html?lang=en",
+  "http_status": 200,
+  "h1_count": 1,
+  "has_footer": true,
+  "has_viewport": true,
+  "has_reduced_motion": true,
+  "img_missing_alt": 0,
+  "empty_anchors": 0,
+  "img_count": 0,
+  "img_no_dims": [],
+  "html_lang": "ko",
+  "viewport": "width=device-width, initial-scale=1.0",
+  "css_files_fetched": 1,
+  "font_face_missing_display": 0,
+  "focus_has_focus_visible": true,
+  "focus_orphan_outline_none": 0,
+  "transition_all_hits": [],
+  "touch_action_value": "manipulation",
+  "blocking_scripts": [],
+  "nomodule_scripts": [],
+  "skip_link": true,
+  "checks": {
+    "http_200": true,
+    "single_h1": true,
+    "has_footer": true,
+    "has_viewport_meta": true,
+    "prefers_reduced_motion_present": true,
+    "no_missing_img_alt": true
+  },
+  "extended": {
+    "html_lang": true,
+    "no_zoom_block": true,
+    "img_dimensions": true,
+    "font_display": true,
+    "focus_visible": true,
+    "no_transition_all": true,
+    "touch_action": true,
+    "theme_color_meta": true,
+    "non_blocking_scripts": true
+  },
+  "gate": {
+    "checks": [
+      {
+        "key": "favicon",
+        "status": "pass",
+        "evidence": [
+          "icon 3개 · 예: `assets/favicon.svg`"
+        ]
+      },
+      {
+        "key": "share_card",
+        "status": "pass",
+        "evidence": [
+          "og:image `https://changgi.github.io/typhoon-desk/og.png` (1200×630)",
+          "og:url `https://changgi.github.io/typhoon-desk/` · canonical `https://changgi.github.io/typhoon-desk/` · twitter:card `summary_large_image`"
+        ]
+      },
+      {
+        "key": "mobile_clip",
+        "status": "pass",
+        "evidence": [
+          "CSS `overflow-x: clip|hidden` 있음"
+        ]
+      }
+    ],
+    "failed": 0,
+    "warned": 0,
+    "ok": true
+  },
+  "core_passed": 6,
+  "core_total": 6,
+  "ext_passed": 9,
+  "ext_total": 9,
+  "score": 100.0,
+  "grade": "A+",
+  "pass": true,
+  "strict_pass": true
+}
